@@ -1,0 +1,212 @@
+"需要先安装的插件
+" IdeaVim-EasyMotion、IdeaVimExtension
+" vmap会在可视模式和选择模式下都生效。
+" xmap只在可视模式下生效，不包括选择模式
+" nmap只在Normal mode下生效
+" imap只在Insert mode下生效
+
+let g:mapleader = ' '
+"=========基础设置=============
+" 中英文输入法自动切换(切换到normal模式下自动转英文输入法)
+set keep-english-in-normal
+" 高亮搜索
+set hlsearch
+" 搜索时跳到搜索目标处
+set incsearch
+" 智能搜索
+set ignorecase
+set smartcase
+" 行号显示
+set nu
+" 相对行号
+set rnu
+" 滚动时保持上下边距
+set scrolloff=5
+" 该设置可以将光标定位到窗口中间位置
+" set scrolloff=999
+" surround插件
+set surround
+
+"============移动操作======================
+" 弹窗框内容的上下选择。需要把上下键映射到<C-n>, <C-p>上，在keymaps中选择idea键位为mas或者emacs键位
+"<C-n>：向下移动一行
+"<C-p>：向上移动一行
+
+" 以下在Insert模式下 (emacs键位)
+" Insert mode 下移 (emacs键位)
+inoremap <C-n> <Down>
+" Insert mode上移 (emacs键位)
+inoremap <C-p> <Up>
+" Insert mode 下将光标左移一个字符 (emacs键位)
+imap <C-b> <Left>
+" Insert mode下将光标右移一个字符 (emacs键位)
+imap <C-f> <Right>
+
+" Insert mode将光标移到行首 (emacs键位)
+"imap <C-a> <Home>  " 绝对行首格
+imap <C-a> <ESC>^        " 移动到行首第一个非空白字符
+" Insert mode将光标移到行尾 (emacs键位)
+imap <C-e> <End>
+
+" Insert mode删除光标到行首的所有字符 (emacs键位)
+" <C-o>来执行单个命令和<ESC>不一样, <ESC>会回到normal模式
+imap <C-k> <C-o>D
+" Insert mode删除光标到行尾的所有字符 (emacs键位)
+imap <C-u> <C-o>d0
+" Insert mode删除当前光标前一个字符 (emacs键位)
+imap <C-h> <Backspace>
+" Insert mode删除当前光标后一个字符 (emacs键位)
+inoremap <C-d> <Delete>
+
+" easymotion 快速跳转到页面指定位置
+let g:EasyMotion_do_mapping = 0
+set easymotion
+nmap <leader><leader> <Plug>(easymotion-s)
+
+" 仿真NERDTree插件
+" https://github.com/JetBrains/ideavim/wiki/NERDTree-support
+set NERDTree
+nmap <leader>e :NERDTreeFind<CR>
+
+" 寄存器单词替换
+" https://github.com/JetBrains/ideavim/blob/master/doc/IdeaVim%20Plugins.md
+Plug 'vim-scripts/ReplaceWithRegister'
+nmap rs  <Plug>ReplaceWithRegisterOperator
+nmap rss <Plug>ReplaceWithRegisterLine
+xmap rs  <Plug>ReplaceWithRegisterVisual
+
+
+" Esc
+imap jk <ESC>
+" 取消高亮
+nmap <ESC> :noh<CR>
+nmap <C-[> :noh<CR>
+
+" 关闭当前标签页
+nmap <C-q> :q<CR>
+
+" 拖拽行
+nmap <C-S-j> :move +1<CR>==
+nmap <C-S-k> :move -2<CR>==
+xmap <C-S-j> :move '>+1<CR>gv=gv
+xmap <C-S-k> :move '<-2<CR>gv=gv
+
+" 系统剪切板
+set clipboard^=unnamed,unnamedplus
+" x模式黏贴后重新复制被黏贴内容
+" xnoremap p pgvy
+
+" 复制黏贴，可以使用Ctr+c,Ctr+v来复制黏贴(MacOs使用Command键)
+xmap <C-c> y
+map <C-S-V> p
+imap <C-S-V> <C-r>+
+" 复制整个缓冲区
+nmap <leader>y mmggVGy`m
+
+
+" =====文件查找=====
+nmap <leader>ff <Action>(GotoFile)
+" 全局模糊搜索
+nmap <leader>fg <Action>(FindInPath)
+" 等价于idea中的shift+shift
+nmap <leader>fb <Action>(SearchEverywhere)
+" 全局替换
+nmap <leader>fs <Action>(ReplaceInPath)
+" 打开最近的项目
+nmap <leader>fr <Action>($LRU)
+
+
+"==========代码导航==========
+" 类查找、结构体查找
+nmap gw <Action>(GotoClass)
+" 类方法或类成员字段查找
+nmap gs <Action>(FileStructurePopup)
+" 实现类或方法查找
+nmap g<space> <Action>(GotoImplementation)
+" 跳转到定义或引用处
+nmap gd <Action>(GotoDeclaration)
+" 查找所有引用，类似vim中的quickfix列表
+nmap gr <Action>(FindUsages)
+" 找到被实现的类或方法
+nmap gp <Action>(GotoSuperMethod)
+" 找到上一个或下一个突出高亮
+nmap <C-j> <Action>(GotoNextElementUnderCaretUsage)
+nmap <C-k> <Action>(GotoPrevElementUnderCaretUsage)
+" 跳转tab
+nmap <leader>[ <Action>(PreviousTab)
+nmap <leader>] <Action>(NextTab)
+" 方法间快速跳转
+nmap [f <Action>(MethodUp)
+nmap ]f <Action>(MethodDown)
+" 跟踪操作标识符，比如点进一个源码里，可以按<C-o><C-i>前进或回退位置
+" https://github.com/JetBrains/ideavim
+" IdeaVim: track action Ids
+nmap <C-o> <Action>(Back)
+nmap <C-i> <Action>(Forward)
+" nmap u <Action>($Undo)
+" nmap <C-r> <Action>($Redo)
+
+" ===========代码编辑==========
+" 代码注释
+nmap gcc <Action>(CommentByLineComment)
+xmap gc <Action>(CommentByLineComment)<Esc>
+" 快速修改内容：按enter键选择，再按b移动，按s修改,
+nmap <Enter> <Action>(EditorSelectWord)
+nmap <BS> <Action>(EditorUnSelectWord)
+xmap <Enter> <Action>(EditorSelectWord)
+xmap <BS> <Action>(EditorUnSelectWord)
+" 代码编辑提示，补全
+nmap <leader>ca <Action>(ShowIntentionActions)
+xmap <leader>ca <Action>(ShowIntentionActions)
+" 格式化
+nmap <leader>fm <Action>(ReformatCode)
+" 重命名
+nmap <leader>rn <Action>(RenameElement)
+" 新建类，无效，go中修改为新建结构体？
+"nmap <leader>nc <Action>(NewClass)
+
+
+"============运行、测试、调试==========
+" 运行
+
+" 测试
+
+" 调试
+nmap <leader>dd <Action>(DebugClass)
+nmap <leader>db <Action>(ToggleLineBreakpoint)
+nmap <leader>dr <Action>(EvaluateExpression)
+
+"==========git==========
+" git
+nmap <leader>gb <Action>(Annotate)
+" gpt plugin
+nmap <leader>cg <Action>(Generate)
+nmap <leader>ct <Action>(com.note.chatgpt.OpenCodeAiWindow)
+xmap <leader>ck <Action>(com.note.chatgpt.OpenCodeAiWindowWithText)
+
+"==========其他==========
+" 打开终端，关闭 <ESC>
+nmap `` <Action>(ActivateTerminalToolWindow)
+
+"翻译， 暂时还没搞好，使用idea自带快捷键：Ctr+Com + U
+"xmap <leader>t <Action>(EditorTranslate)
+" 显示翻译对话框
+"nmap <leader>T <Action>(TranslationDialog)
+" 翻译当前单词
+"nmap <leader>t viw<Action>(EditorTranslate)
+
+" 选择主题
+nmap <leader>fc <Action>(ChangeLaf)
+" vim模式开关
+nmap <leader>vim <Action>(VimPluginToggle)
+" 选择idea keymap
+nmap <leader>kp <Action>(ChangeKeymap)
+
+
+
+" 键位冲突设置优先级：设置在那种模式下生效，a:vim 表示在所有(all)模式下由vim去处理, i:ide 表示在insert模式下由idea去处理
+"sethandler <C-h> a:ide
+"sethandler <C-j> a:vim i:ide
+"sethandler <C-k> a:vim i:ide
+"sethandler <C-l> a:ide
+sethandler <C-S-V> a:vim
