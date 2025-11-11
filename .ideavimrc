@@ -1,9 +1,12 @@
-"需要先安装的插件
+" 需要先安装的插件
 " IdeaVim-EasyMotion、IdeaVimExtension
 " vmap会在可视模式和选择模式下都生效。
 " xmap只在可视模式下生效，不包括选择模式
 " nmap只在Normal mode下生效
 " imap只在Insert mode下生效
+
+"=======注意点===================
+" 大小写敏感：例如，Goto不能写成GoTo，要不然配置不生效
 
 let g:mapleader = ' '
 "=========基础设置=============
@@ -58,15 +61,12 @@ imap <C-h> <Backspace>
 " Insert mode删除当前光标后一个字符 (emacs键位)
 inoremap <C-d> <Delete>
 
-" easymotion 快速跳转到页面指定位置
+" easymotion 快速跳转到页面指定位置, skip 跳过，快速转移
 let g:EasyMotion_do_mapping = 0
 set easymotion
+" 不知为啥会卡死？nmap <leader>sk <Plug>(easymotion-s)
 nmap <leader><leader> <Plug>(easymotion-s)
 
-" 仿真NERDTree插件
-" https://github.com/JetBrains/ideavim/wiki/NERDTree-support
-set NERDTree
-nmap <leader>e :NERDTreeFind<CR>
 
 " 寄存器单词替换
 " https://github.com/JetBrains/ideavim/blob/master/doc/IdeaVim%20Plugins.md
@@ -113,7 +113,12 @@ nmap <leader>fb <Action>(SearchEverywhere)
 " 全局替换
 nmap <leader>fs <Action>(ReplaceInPath)
 " 打开最近的项目
-nmap <leader>fr <Action>($LRU)
+nmap <leader>fp <Action>($LRU)
+" 仿真NERDTree插件
+" https://github.com/JetBrains/ideavim/wiki/NERDTree-support
+set NERDTree
+nmap <leader>pt :NERDTreeFind<CR>
+nmap <leader>pc :NERDTreeClose<CR>
 
 
 "==========代码导航==========
@@ -121,10 +126,6 @@ nmap <leader>fr <Action>($LRU)
 nmap gw <Action>(GotoClass)
 " 类方法或类成员字段查找
 nmap gs <Action>(FileStructurePopup)
-" 实现类或方法查找
-nmap g<space> <Action>(GotoImplementation)
-" 跳转到定义或引用处
-nmap gd <Action>(GotoDeclaration)
 " 查找所有引用，类似vim中的quickfix列表
 nmap gr <Action>(FindUsages)
 " 找到被实现的类或方法
@@ -132,6 +133,12 @@ nmap gp <Action>(GotoSuperMethod)
 " 找到上一个或下一个突出高亮
 nmap <C-j> <Action>(GotoNextElementUnderCaretUsage)
 nmap <C-k> <Action>(GotoPrevElementUnderCaretUsage)
+" 跳转定义处
+nmap gd <Action>(GotoDeclaration)
+" 跳转到类型声明
+nmap gt <Action>(GotoTypeDeclaration)
+" 跳转到实现处
+nmap gi <Action>(GotoImplementation)
 " 跳转tab
 nmap <leader>[ <Action>(PreviousTab)
 nmap <leader>] <Action>(NextTab)
@@ -145,6 +152,8 @@ nmap <C-o> <Action>(Back)
 nmap <C-i> <Action>(Forward)
 " nmap u <Action>($Undo)
 " nmap <C-r> <Action>($Redo)
+" 查看光标所在方法的文档注释
+nmap K <Action>(QuickJavaDoc)<Esc>
 
 " ===========代码编辑==========
 " 代码注释
@@ -158,8 +167,11 @@ xmap <BS> <Action>(EditorUnSelectWord)
 " 代码编辑提示，补全
 nmap <leader>ca <Action>(ShowIntentionActions)
 xmap <leader>ca <Action>(ShowIntentionActions)
+" 实现接口
+nmap <leader>ci <Action>(ImplementMethods)
 " 格式化
-nmap <leader>fm <Action>(ReformatCode)
+"nmap <leader>fm <Action>(ReformatCode)
+nmap <leader>fm <Action>(GoFmtFileAction)
 " 重命名
 nmap <leader>rn <Action>(RenameElement)
 " 新建类，无效，go中修改为新建结构体？
