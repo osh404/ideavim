@@ -1,4 +1,5 @@
-链接到指定目录：ln -s ~/.config/ideavim/.ideavimrc ~/.ideavimrc
+下载配置到ideavim指定的目录
+或者使用链接到指定目录：ln -s ~/.config/ideavim/.ideavimrc ~/.ideavimrc
 
 action动作的使用：
 1. 查找action动作名称的：
